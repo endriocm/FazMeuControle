@@ -14,7 +14,8 @@
 
 - O plano gratuito passa a permitir até dois blocos no total, incluindo cartões de crédito. Excluir um bloco libera espaço para outro; o terceiro exige Premium.
 - Abrir um formulário dispensa o aviso da ação anterior, evitando que a mensagem de exclusão cubra a confirmação do novo bloco.
-- 95 testes automatizados passaram. Esta atualização é posterior à versão 1.0.2 enviada à Google; sua preparação local não altera a versão em análise.
+- 95 testes automatizados passaram. AAB 1.0.3 (`versionCode` 4) enviado à Play Console em 17/12/2026 e publicado no teste interno.
+- A versão 1.0.2 do teste fechado já aparecia como ativa. A atualização 1.0.3 foi enviada para revisão na mesma faixa Alpha; o Console confirmou "1 mudança enviada para revisão" e "Alterações em análise". A aprovação da atualização ainda está pendente.
 
 ### Verificação técnica e envio em 17/12/2026
 
