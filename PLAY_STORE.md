@@ -42,7 +42,7 @@ O aplicativo já possui a tela de assinatura, restauração, gerenciamento da co
 
 O build verifica `VITE_RUMOFI_BILLING_ENDPOINT` antes de empacotar o aplicativo. Somente o endpoint `https://us-central1-rumofi-69b1e.cloudfunctions.net/validateGooglePlaySubscription` é aceito; uma configuração de outro projeto interrompe a compilação. Sem variável de ambiente, o app usa esse mesmo endpoint padrão.
 
-O plano ativo custa R$ 19,99 por mês no Brasil. A tela apresenta esse valor enquanto a loja não retorna o produto; ao disponibilizar a compra, prevalece o preço informado pela Google Play. O plano gratuito permite um bloco e tem anúncios; o Premium libera vários blocos, planejamento e remove anúncios. Política de privacidade, acesso para revisão e produto mensal já estão cadastrados. A compra, restauração e o cancelamento ainda precisam ser testados em aparelho com uma conta de teste de licença.
+O plano ativo custa R$ 19,99 por mês no Brasil. A tela apresenta esse valor enquanto a loja não retorna o produto; ao disponibilizar a compra, prevalece o preço informado pela Google Play. O plano gratuito permite até dois blocos e tem anúncios; o Premium libera vários blocos, planejamento e remove anúncios. Política de privacidade, acesso para revisão e produto mensal já estão cadastrados. A compra, restauração e o cancelamento ainda precisam ser testados em aparelho com uma conta de teste de licença.
 
 ## Verificação
 

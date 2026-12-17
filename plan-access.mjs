@@ -11,13 +11,14 @@ export function financialBlockCount(data = {}) {
   }
   return keys.size;
 }
+export const FREE_BLOCK_LIMIT = 2;
 export function canCreateFinancialBlock(data, status) {
-  return status === 'premium' || (status === 'free' && financialBlockCount(data) === 0);
+  return status === 'premium' || (status === 'free' && financialBlockCount(data) < FREE_BLOCK_LIMIT);
 }
 export function canChangeFinancialData(before, after, status) {
   if (status === 'premium') return true;
   const previous = financialBlockCount(before);
   const next = financialBlockCount(after);
   // Dados existentes continuam acessíveis após o fim da assinatura.
-  return next <= previous || (status === 'free' && next <= 1);
+  return next <= previous || (status === 'free' && next <= FREE_BLOCK_LIMIT);
 }

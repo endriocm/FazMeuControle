@@ -9,7 +9,7 @@ O RumoFi ajuda você a acompanhar seu dinheiro e organizar suas finanças pessoa
 Registre receitas e despesas, acompanhe faturas de cartões e consulte os valores recebidos e pagos ao longo do ano. Os gráficos mostram suas movimentações mês a mês.
 
 PLANO GRATUITO
-Organize seus lançamentos em um bloco. Você pode registrar movimentações, acompanhar pagamentos, salvar os dados na sua conta e exportar backups. O plano gratuito contém anúncios no Android.
+Organize seus lançamentos em até dois blocos. Você pode registrar movimentações, acompanhar pagamentos, salvar os dados na sua conta e exportar backups. O plano gratuito contém anúncios no Android.
 
 RUMOFI PREMIUM
 Com a assinatura mensal, crie vários blocos, acesse o planejamento financeiro e use o aplicativo sem anúncios. A assinatura é contratada pela Google Play, com preço e condições apresentados antes da compra, e possui renovação automática. Você pode cancelar futuras cobranças nas configurações de assinaturas da Google Play.

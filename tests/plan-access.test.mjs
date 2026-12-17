@@ -6,7 +6,7 @@ const one = { ...empty, categories: [{ id:'c', name:'Meu controle', type:'ambos'
 test('gratuito cria um bloco misto com lançamentos de entrada e saída em meses diferentes', () => {
   assert.equal(canCreateFinancialBlock(empty, 'free'), true);
   assert.equal(canChangeFinancialData(empty, one, 'free'), true);
-  assert.equal(canCreateFinancialBlock(one, 'free'), false);
+  assert.equal(canCreateFinancialBlock(one, 'free'), true);
   const filled = {...one, entries:[{category:'Meu controle', plannedDate:'2026-09-01'}], expenses:[{category:'Meu controle', dueDate:'2026-10-01'}]};
   assert.equal(financialBlockCount(filled), 1);
   assert.equal(canChangeFinancialData(one, filled, 'free'), true);
@@ -14,9 +14,19 @@ test('gratuito cria um bloco misto com lançamentos de entrada e saída em meses
 test('cartão e blocos implícitos também contam; filtros e mês não liberam blocos extras', () => {
   const other = {...one, cards:[{id:'card'}]};
   assert.equal(financialBlockCount(other), 2);
-  assert.equal(canChangeFinancialData(one, other, 'free'), false);
-  assert.equal(canChangeFinancialData(one, {...one, expenses:[{category:'Outra'}]}, 'free'), false);
+  assert.equal(canChangeFinancialData(one, other, 'free'), true);
+  assert.equal(canCreateFinancialBlock(other, 'free'), false);
+  assert.equal(canChangeFinancialData(other, {...other, expenses:[{category:'Outra'}]}, 'free'), false);
+  assert.equal(canChangeFinancialData(one, {...one, expenses:[{category:'Outra'}]}, 'free'), true);
   assert.equal(financialBlockCount({...empty, cards:[{id:'card'}], expenses:[{cardId:'card', category:'Mercado'}]}), 1);
+});
+
+test('excluir um dos dois blocos gratuitos libera a criação de outro', () => {
+  const two = {...one, cards:[{id:'card'}]};
+  assert.equal(canCreateFinancialBlock(two, 'free'), false);
+  assert.equal(canChangeFinancialData(two, one, 'free'), true);
+  assert.equal(canCreateFinancialBlock(one, 'free'), true);
+  assert.equal(canChangeFinancialData(one, {...one, cards:[{id:'replacement'}]}, 'free'), true);
 });
 test('Premium cria vários blocos e usuário com plano desconhecido aguarda validação', () => {
   const many = {...one, cards:[{id:'card1'}, {id:'card2'}]};

@@ -3,12 +3,18 @@
 ## Regras aprovadas
 
 - Download gratuito; público-alvo de 18 anos ou mais.
-- Gratuito: um bloco, com lançamentos no bloco e anúncios no Android.
+- Gratuito: até dois blocos, com lançamentos nos blocos e anúncios no Android.
 - Premium: R$ 19,99 por mês no Brasil, conforme o plano ativo na Google Play, com vários blocos, planejamento financeiro e sem anúncios.
 - Ao encerrar o Premium, os registros existentes permanecem acessíveis. A criação de blocos adicionais exige renovar a assinatura.
 - O app consulta `entitlements/{uid}` no Firestore. Só o servidor pode gravar esse documento. Estado desconhecido oculta os anúncios e aguarda confirmação para liberar novos recursos.
 
 ## Google Play
+
+### Atualização 1.0.3
+
+- O plano gratuito passa a permitir até dois blocos no total, incluindo cartões de crédito. Excluir um bloco libera espaço para outro; o terceiro exige Premium.
+- Abrir um formulário dispensa o aviso da ação anterior, evitando que a mensagem de exclusão cubra a confirmação do novo bloco.
+- 95 testes automatizados passaram. Esta atualização é posterior à versão 1.0.2 enviada à Google; sua preparação local não altera a versão em análise.
 
 ### Verificação técnica e envio em 17/12/2026
 
