@@ -4,15 +4,46 @@
 
 - Download gratuito; público-alvo de 18 anos ou mais.
 - Gratuito: um bloco, com lançamentos no bloco e anúncios no Android.
-- Premium: R$ 20 por mês, vários blocos, planejamento financeiro e sem anúncios.
+- Premium: R$ 19,99 por mês no Brasil, conforme o plano ativo na Google Play, com vários blocos, planejamento financeiro e sem anúncios.
 - Ao encerrar o Premium, os registros existentes permanecem acessíveis. A criação de blocos adicionais exige renovar a assinatura.
 - O app consulta `entitlements/{uid}` no Firestore. Só o servidor pode gravar esse documento. Estado desconhecido oculta os anúncios e aguarda confirmação para liberar novos recursos.
 
 ## Google Play
 
+### Verificação técnica e envio em 17/12/2026
+
+- AAB 1.0.2 (`versionCode` 3) gerado e com assinatura verificada. O pacote mantém `app.fazmeucontrole.mobile` e API 36.
+- O endereço de validação foi corrigido para o Firebase exclusivo `rumofi-69b1e`, tanto na configuração local quanto no AAB. O build rejeita endereços diferentes e usa o endpoint correto por padrão quando não há variável configurada.
+- 94 testes do aplicativo e um teste HTTP do backend passaram; a sintaxe das funções foi validada. Uma compilação com o endereço antigo foi bloqueada como esperado.
+- As funções `validateGooglePlaySubscription` e `googlePlayRtdn` foram atualizadas em 15/12 para reconhecer o plano `premium-mensal`. A API Google Play Android Developer está habilitada.
+- O tópico `projects/rumofi-69b1e/topics/rumofi-google-play-rtdn` existe e a conta oficial de notificações do Google Play já possui `roles/pubsub.publisher` nele.
+- Conta de serviço das funções: `1029093351080-compute@developer.gserviceaccount.com`, cadastrada e ativa na Play Console em 16/12, com leitura e permissões de dados financeiros e gerenciamento de pedidos/assinaturas somente para o RumoFi.
+- A Play Console está vinculada ao tópico RTDN correto e confirmou o envio de uma notificação de teste.
+- Os seis fingerprints SHA-1/SHA-256 das chaves de assinatura da Play foram adicionados ao app Android no Firebase. A configuração Android foi baixada novamente, mantendo o cliente OAuth web existente.
+- Produto `rumofi_premium` e plano `premium-mensal` já estavam ativos. O preço Brasil é BRL 19,99; foi preservado e alinhado ao texto inicial do app. App e servidor usam a identidade do plano definida em `functions/play-config.mjs`.
+- AAB disponível em `android/app/build/outputs/bundle/release/app-release.aab`; cópia de entrega em `../output/rumofi/1.0.2/RumoFi-1.0.2.aab`.
+- SHA-256 do AAB enviado: `FF47583B607D8B54FBB89BE7B2E7B37850937222125D2E718DDFA96F965FE1A0`.
+- Teste interno: versão 1.0.2 salva e publicada em 17/12. A lista existente tem dois e-mails. Link para as contas autorizadas: https://play.google.com/apps/internaltest/4699829426161164564.
+- Teste fechado Alpha: versão 1.0.2, distribuição no Brasil e lista existente `Endrio` configuradas. As 14 mudanças, incluindo a página da loja e as declarações, foram enviadas em 17/12; o Console confirmou "Alterações em análise". Isso ainda não é aprovação nem publicação pública.
+- Link de inscrição no teste fechado, após aprovação e disponibilização para as contas autorizadas: https://play.google.com/apps/testing/app.fazmeucontrole.mobile. Os dois e-mails cadastrados não equivalem a dois participantes inscritos. Ainda é necessário reunir pelo menos 12 testadores, obter a adesão ao teste fechado e manter a participação por 14 dias consecutivos antes de solicitar acesso à produção.
+- Único aviso do AAB na revisão: ausência de arquivo de desofuscação. A compilação usa `minifyEnabled false`, portanto não gera esse arquivo.
+- O acesso à produção está bloqueado até completar o teste fechado com 12 participantes por 14 dias. A consulta ao painel em 15/12 mostrava zero participantes.
+- Pendente em aparelho: login Google, sincronização, exclusão da conta, compra/restauração/cancelamento e consentimento/anúncios. Nenhum aparelho estava conectado por ADB durante esta verificação.
+
+### Estado registrado em 18/09/2026
+
+- Página da loja com descrição, ícone, arte de destaque e três capturas: salva e pronta para revisão.
+- Declarações de conteúdo e segurança dos dados: salvas. Site e contato público cadastrados.
+- Firebase com faturamento ativo. Funções `validateGooglePlaySubscription` e `googlePlayRtdn` publicadas em `us-central1`.
+- Endpoint online validado: retorna HTTP 401 para ausência de login e token inválido. A primeira requisição inicializa o Admin SDK antes de verificar o login.
+- Limpeza dos artefatos de funções após 14 dias configurada.
+- Mensagem UMP do AdMob publicada para o RumoFi, em português e inglês, com aceitar, recusar e gerenciar opções. Exibição em aparelho ainda precisa de teste.
+- Pendente: cadastro e ativação do produto mensal, permissões de compras da conta de serviço na Play, teste de compra/restauração/cancelamento e liberação da versão de teste.
+- A configuração da assinatura e os testes de compra não foram concluídos nesse registro. Publicar as funções não habilita a venda por si só.
+
 - Pacote: `app.fazmeucontrole.mobile`.
 - Produto de assinatura: `rumofi_premium`.
-- Plano base: `monthly`, renovação mensal automática; preço Brasil: BRL 20,00.
+- Plano base: `premium-mensal`, renovação mensal automática; preço Brasil: BRL 19,99.
 - Validar com compras de teste antes de disponibilizar a venda.
 - Configurar a conta de serviço das funções com as permissões de assinatura na Play Console e a API Google Play Android Developer habilitada.
 - Configurar as notificações de assinatura (RTDN) no tópico `projects/rumofi-69b1e/topics/rumofi-google-play-rtdn` e conceder publicação a `google-play-developer-notifications@system.gserviceaccount.com`.

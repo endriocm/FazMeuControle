@@ -1,12 +1,9 @@
 import { Capacitor } from "@capacitor/core";
+import { createRumoFiBillingConfig } from "./billing-config.mjs";
 
 const env = typeof import.meta.env === "object" && import.meta.env ? import.meta.env : {};
 
-export const RUMOFI_SUBSCRIPTION_CONFIG = Object.freeze({
-  productId: String(env.VITE_RUMOFI_SUBSCRIPTION_PRODUCT_ID || "rumofi_premium"),
-  basePlanId: String(env.VITE_RUMOFI_SUBSCRIPTION_BASE_PLAN_ID || "monthly"),
-  verificationEndpoint: String(env.VITE_RUMOFI_BILLING_ENDPOINT || "").trim(),
-});
+export const RUMOFI_SUBSCRIPTION_CONFIG = createRumoFiBillingConfig(env);
 
 let nativePurchasesPromise = null;
 
@@ -69,7 +66,7 @@ export function createRumoFiSubscriptionController({ modal, getUser, notify } = 
   function renderProduct(product) {
     currentProduct = product || null;
     if(!product) {
-      setText(refs.product, "RumoFi Premium · R$ 20,00 por mês");
+      setText(refs.product, "RumoFi Premium · R$ 19,99 por mês");
       setBusy(busy);
       return;
     }

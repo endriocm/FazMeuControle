@@ -1,19 +1,24 @@
 import crypto from "node:crypto";
 import { assertPurchaseOwner } from './billing-domain.mjs';
+import { RUMOFI_PLAY_CONFIG } from './play-config.mjs';
 
 import { getApp, getApps, initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { FieldValue, getFirestore, Timestamp } from "firebase-admin/firestore";
 import { onRequest } from "firebase-functions/v2/https";
 import { onMessagePublished } from "firebase-functions/v2/pubsub";
-import { google } from "googleapis";
+let dbInstance = null;
+function getAdminApp() {
+  return getApps().length ? getApp() : initializeApp();
+}
+function getDb() {
+  if (!dbInstance) {
+    dbInstance = getFirestore(getAdminApp());
+  }
+  return dbInstance;
+}
 
-if(!getApps().length) initializeApp();
-
-const db = getFirestore(getApp());
-const PACKAGE_NAME = process.env.RUMOFI_PLAY_PACKAGE_NAME || "app.fazmeucontrole.mobile";
-const PRODUCT_ID = process.env.RUMOFI_PLAY_PRODUCT_ID || "rumofi_premium";
-const BASE_PLAN_ID = process.env.RUMOFI_PLAY_BASE_PLAN_ID || "monthly";
+const { packageName: PACKAGE_NAME, productId: PRODUCT_ID, basePlanId: BASE_PLAN_ID } = RUMOFI_PLAY_CONFIG;
 const ACTIVE_STATES = new Set([
   "SUBSCRIPTION_STATE_ACTIVE",
   "SUBSCRIPTION_STATE_IN_GRACE_PERIOD",
@@ -24,6 +29,7 @@ let publisherPromise = null;
 
 async function getPublisher() {
   publisherPromise ||= (async () => {
+    const { google } = await import("googleapis");
     const auth = new google.auth.GoogleAuth({
       scopes: ["https://www.googleapis.com/auth/androidpublisher"],
     });
@@ -50,7 +56,14 @@ function parseBearerToken(req) {
 async function verifyFirebaseUser(req) {
   const token = parseBearerToken(req);
   if(!token) throw Object.assign(new Error("Autenticação RumoFi necessária."), { status:401 });
-  return getAuth().verifyIdToken(token);
+  try {
+    return await getAuth(getAdminApp()).verifyIdToken(token);
+  } catch (error) {
+    if (String(error?.code || '').startsWith('auth/')) {
+      throw Object.assign(new Error('Autenticação RumoFi inválida. Entre novamente.'), { status:401 });
+    }
+    throw error;
+  }
 }
 
 function normalizePurchaseInput(body) {
@@ -103,7 +116,7 @@ async function validateAndStoreSubscription({ uid, purchaseToken, productId = PR
     updatedAt: FieldValue.serverTimestamp(),
     source: "google_play",
   };
-  await db.doc(`entitlements/${uid}`).set(entitlement, { merge:true });
+  await getDb().doc(`entitlements/${uid}`).set(entitlement, { merge:true });
 
   return {
     active,
@@ -122,7 +135,7 @@ export const validateGooglePlaySubscription = onRequest({ cors:true }, async (re
     const response = await validateAndStoreSubscription({ uid:decoded.uid, purchaseToken, productId });
     return res.status(response.active ? 200 : 403).json(response);
   } catch(error) {
-    console.error("Falha ao validar assinatura Google Play:", error);
+    console.error("Falha ao validar assinatura Google Play:", { code:error?.code || 'unknown', status:error?.status || 500 });
     return jsonError(res, Number(error?.status) || 500, error?.status ? error.message : "Não foi possível validar a assinatura.");
   }
 });
@@ -141,7 +154,7 @@ export const googlePlayRtdn = onMessagePublished("rumofi-google-play-rtdn", asyn
   const purchaseToken = String(notification?.purchaseToken || "");
   const productId = String(notification?.subscriptionId || "");
   if(!purchaseToken || productId !== PRODUCT_ID) return;
-  const snapshot = await db.collection("entitlements")
+  const snapshot = await getDb().collection("entitlements")
     .where("purchaseTokenHash", "==", hashPurchaseToken(purchaseToken))
     .limit(1)
     .get();

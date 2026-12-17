@@ -42,4 +42,4 @@ Para gerar um APK de depuração:
 npm run android:debug
 ```
 
-Para publicar, ainda é necessário configurar uma chave de assinatura, publicar a política de privacidade e gerar o Android App Bundle. Consulte [PLAY_STORE.md](./PLAY_STORE.md).
+O projeto já possui configuração de assinatura local e páginas públicas de privacidade e exclusão. Gere o Android App Bundle com `npm run android:bundle` e confira o estado de publicação em [MONETIZATION.md](./MONETIZATION.md) e os passos em [PLAY_STORE.md](./PLAY_STORE.md). A assinatura, as permissões de compras e os testes na Play Console precisam ser validados antes da publicação.
